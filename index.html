@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio | Creative Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&family=Sarabun:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- ตั้งค่าธีมสี (Warm & Minimal) --- */
+        :root {
+            --bg-color: #f9f7f2;
+            --white: #ffffff;
+            --brown-dark: #5d4037;
+            --brown-soft: #8d6e63;
+            --brown-light: #d7ccc8;
+            --shadow: rgba(93, 64, 55, 0.1);
+        }
+
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--brown-dark);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Prompt', sans-serif; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed; top: 0; width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 2px 10px var(--shadow); z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        .logo { font-size: 1.5rem; font-weight: 600; color: var(--brown-soft); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a:hover { color: var(--brown-soft); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 20px;
+            background: radial-gradient(circle at center, #fff, var(--bg-color));
+        }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; color: #795548; margin-bottom: 30px; }
+        .btn-main {
+            padding: 12px 30px; background-color: var(--brown-soft); color: white;
+            border-radius: 30px; font-family: 'Prompt', sans-serif;
+        }
+        .btn-main:hover { background-color: var(--brown-dark); transform: translateY(-2px); }
+
+        /* --- SECTIONS --- */
+        section { padding: 80px 10%; }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 50px; color: var(--brown-soft); }
+
+        /* --- ABOUT --- */
+        .about-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+            background: var(--white); padding: 50px; border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow); align-items: center;
+        }
+        .about-img {
+            height: 350px; background-color: var(--brown-light); border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem; color: white;
+        }
+
+        /* --- PORTFOLIO --- */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .project-card {
+            background: var(--white); border-radius: 15px; overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow); transition: 0.3s; cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.03); display: flex; flex-direction: column;
+        }
+        .project-card:hover { transform: translateY(-7px); box-shadow: 0 15px 30px var(--shadow); }
+        
+        .card-img {
+            height: 180px; background-color: var(--brown-light); display: flex;
+            align-items: center; justify-content: center; font-size: 2.5rem; color: white;
+        }
+        .card-content { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+        .project-tag { font-size: 0.75rem; color: var(--brown-soft); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; display: block;}
+        .btn-text { color: var(--brown-soft); font-size: 0.9rem; font-weight: 600; margin-top: 15px; display: inline-block; }
+
+        /* --- CONTACT --- */
+        .contact { background-color: var(--white); text-align: center; }
+
+        /* --- MODAL --- */
+        .modal {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(93, 64, 55, 0.7);
+            backdrop-filter: blur(4px); align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .modal.show { display: flex; opacity: 1; }
+        .modal-box {
+            background: white; width: 90%; max-width: 800px; border-radius: 15px;
+            overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            transform: scale(0.9); transition: 0.3s; max-height: 90vh; overflow-y: auto;
+        }
+        .modal.show .modal-box { transform: scale(1); }
+        .close { position: absolute; top: 15px; right: 20px; font-size: 30px; cursor: pointer; color: var(--brown-dark); z-index: 10; }
+        
+        .modal-body { display: grid; grid-template-columns: 1fr 1.2fr; }
+        .modal-img { background: #eee; min-height: 300px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+        .modal-text { padding: 40px; }
+        .modal-text h2 { color: var(--brown-soft); margin-bottom: 10px; }
+        .modal-text h4 { font-size: 0.9rem; color: #999; margin-bottom: 15px; text-transform: uppercase; }
+        
+        /* สไตล์สำหรับปุ่มลิงก์ใน Modal */
+        .link-group { margin-top: 25px; border-top: 1px solid #eee; padding-top: 20px; }
+        .link-btn {
+            display: inline-block; padding: 10px 20px; background-color: var(--brown-soft);
+            color: white; border-radius: 5px; font-size: 0.9rem; margin-right: 10px; margin-bottom: 10px;
+            transition: 0.2s; border: 1px solid var(--brown-soft);
+        }
+        .link-btn:hover { background-color: white; color: var(--brown-soft); }
+        .link-btn i { margin-right: 5px; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; } .nav-links { display: none; }
+            .about-container { grid-template-columns: 1fr; }
+            .modal-body { grid-template-columns: 1fr; } .modal-img { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">My Portfolio.</div>
+        <div class="nav-links">
+            <a href="#home">หน้าแรก</a>
+            <a href="#about">เกี่ยวกับฉัน</a>
+            <a href="#portfolio">ผลงาน</a>
+            <a href="#contact">ติดต่อ</a>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <h1>Welcome to My Space</h1>
+        <p>รวบรวมผลงานการออกแบบและการเรียนรู้<br>ในสไตล์ที่เรียบง่ายและเป็นกันเอง</p>
+        <a href="#portfolio" class="btn-main">ดูผลงานของฉัน</a>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">เกี่ยวกับฉัน</h2>
+        <div class="about-container">
+            <div class="about-img"><span>👨‍💻</span></div>
+            <div>
+                <h3>สวัสดีครับ!</h3>
+                <p>ยินดีที่ได้รู้จัก ผมมีความสนใจในการนำเทคโนโลยีมาประยุกต์ใช้กับงานออกแบบ เว็บไซต์นี้จัดทำขึ้นเพื่อรวบรวมผลงานทั้ง 7 ชิ้นที่สำคัญ ตั้งแต่งานคำนวณไปจนถึงงานออกแบบการ์ดและสื่อสิ่งพิมพ์</p>
+                <br>
+                <p><strong>ทักษะเด่น:</strong> Graphic Design, Calculation, Creative Thinking</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="section-title">ผลงานทั้งหมด (7 ชิ้น)</h2>
+        <div class="gallery">
+            
+            <div class="project-card" onclick="openModal('Project 01', 'งานเชิงคำนวณ', 'การประยุกต์ใช้คอมพิวเตอร์เพื่อการคำนวณและแก้ปัญหาทางคณิตศาสตร์อย่างเป็นระบบ', '📊', 
+                '<a href=\'https://docs.google.com/document/d/1hIwOK2m5et2iP1fsFcgEhUePWYQt0vmtRO349fDj1_o/edit?tab=t.0\' target=\'_blank\' class=\'link-btn\'>📄 Google Docs</a> <a href=\'https://www.canva.com/design/DAHAhsBvGX4/kNKxiL4LMIGfFleWamyQ1g/edit?ui=eyJFIjp7IkE_IjoiTiIsIlMiOiJBQUZqLXJUTzlwNCIsIlQiOjN9fQ\' target=\'_blank\' class=\'link-btn\'>🎨 Canva Design</a>')">
+                <div class="card-img"><span>📊</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Calculation</span>
+                    <h3>งานเชิงคำนวณ</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('Project 02', 'ใบปลิวแนะนำตัวเอง', 'การออกแบบสื่อแนะนำตัวที่สะท้อนบุคลิกและทักษะความสามารถ ผ่านการจัดวางองค์ประกอบศิลป์', '👤',
+                '<a href=\'https://www.canva.com/design/DAG6atuN5H0/AWr5-z_MTDrk_EJ9pzCcsQ/edit\' target=\'_blank\' class=\'link-btn\'>🎨 ดูผลงานบน Canva</a>')">
+                <div class="card-img"><span>👤</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Intro Flyer</span>
+                    <h3>ใบปลิวแนะนำตัวเอง</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('Project 03', 'ใบปลิว (Flyer)', 'งานออกแบบสื่อประชาสัมพันธ์ที่เน้นการสื่อสารข้อมูลอย่างครบถ้วนและดึงดูดสายตา', '📄',
+                '<a href=\'https://www.canva.com/design/DAG7uS9l7yI/bctWbllGOpVXmUfrE8pu2Q/edit\' target=\'_blank\' class=\'link-btn\'>🎨 ดูผลงานบน Canva</a>')">
+                <div class="card-img"><span>📄</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Flyer Design</span>
+                    <h3>ใบปลิวประชาสัมพันธ์</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('Project 04', 'Christmas Card', 'การ์ดอวยพรเทศกาลคริสต์มาส ออกแบบด้วยความสดใสเพื่อส่งมอบความสุข', '🎄',
+                '<a href=\'https://www.canva.com/design/DAHAhjZ-obM/opOC29TEV_-EVIHjCDIA1g/edit?ui=eyJFIjp7IkE_IjoiTiIsIlMiOiJBQUZqLXJUTzlwNCIsIlQiOjN9fQ\' target=\'_blank\' class=\'link-btn\'>🎨 Canva Card 1</a> <a href=\'https://www.canva.com/design/DAHAhjgaJ5c/ZdQWCKIQ91CBPyhtwGwYsA/edit?ui=eyJFIjp7IkE_IjoiTiIsIlMiOiJBQUZqLXJUTzlwNCIsIlQiOjN9fQ\' target=\'_blank\' class=\'link-btn\'>🎨 Canva Card 2</a> <a href=\'https://drive.google.com/file/d/1o25ea8u7r5OgdwlNCWdJPcwj3FjH8FSc/view\' target=\'_blank\' class=\'link-btn\'>📁 Google Drive</a>')">
+                <div class="card-img"><span>🎄</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Greeting Card</span>
+                    <h3>Christmas Card</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('Project 05', 'Happy New Year Card', 'การ์ดสวัสดีปีใหม่ ดีไซน์เรียบง่ายแต่แฝงด้วยความหมายของการเริ่มต้นใหม่', '🎉',
+                '<a href=\'https://docs.google.com/document/d/16DubwKj4C5uJZJZ-R34nfBjd5NrLVyFX/edit#heading=h.98xcg781sdzc\' target=\'_blank\' class=\'link-btn\'>📄 Google Docs</a>')">
+                <div class="card-img"><span>🎉</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Greeting Card</span>
+                    <h3>Happy New Year Card</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="openModal('Project 06', 'นิตยสาร (Magazine)', 'การจัดวาง Layout นิตยสาร การเลือกใช้ Typography และภาพประกอบให้สอดคล้องกัน', '📖',
+                '<a href=\'https://www.canva.com/design/DAHAhtpsuEI/Wgn35jqj1q7p-EfRAm8dpQ/edit?ui=eyJFIjp7IkE_IjoiTiIsIlMiOiJBQUZqLXJUTzlwNCIsIlQiOjN9fQ\' target=\'_blank\' class=\'link-btn\'>📖 อ่านนิตยสาร (Canva)</a>')">
+                <div class="card-img"><span>📖</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Editorial Design</span>
+                    <h3>นิตยสาร / Magazine</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+            
+            <div class="project-card" onclick="openModal('Project 07', 'Valentine Card', 'การ์ดวันวาเลนไทน์ ออกแบบเพื่อสื่อความรักและความรู้สึกดีๆ ให้แก่กันในเทศกาลแห่งความรัก', '💖',
+                '<a href=\'https://drive.google.com/file/d/1teuK_vw4gwa-TOEnPIi_StP9Izp5pqr4/view\' target=\'_blank\' class=\'link-btn\'>📁 Google Drive 1</a> <a href=\'https://drive.google.com/file/d/12eheNt29M56Bw9ASbUpyun9G4RK0ibzm/view\' target=\'_blank\' class=\'link-btn\'>📁 Google Drive 2</a>')">
+                <div class="card-img"><span>💖</span></div>
+                <div class="card-content">
+                    <span class="project-tag">Greeting Card</span>
+                    <h3>Valentine Card</h3>
+                    <span class="btn-text">ดูรายละเอียด</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">ติดต่อฉัน</h2>
+        <div class="contact-info">
+            <p>หากคุณสนใจในผลงาน หรือต้องการพูดคุยแลกเปลี่ยนความคิดเห็น</p>
+            <p>📧 Email: your-email@example.com</p>
+            <br>
+            <a href="#" class="btn-main">ส่งข้อความหาฉัน</a>
+        </div>
+    </section>
+
+    <footer>
+        <div style="text-align: center; padding: 40px; background: #eee; margin-top: 50px; font-size: 0.9rem; color: #888;">
+            © 2024 My Portfolio Website.
+        </div>
+    </footer>
+
+    <div id="myModal" class="modal">
+        <div class="modal-box">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <div class="modal-img" id="modalImg"></div>
+                <div class="modal-text">
+                    <h4 id="modalSub"></h4>
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalDesc"></p>
+                    
+                    <div id="modalLinks" class="link-group"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById("myModal");
+        
+        // ฟังก์ชันรับค่า title, sub, desc, icon และ links(html string)
+        function openModal(sub, title, desc, iconOrImg, linksHtml) {
+            document.getElementById("modalSub").innerText = sub;
+            document.getElementById("modalTitle").innerText = title;
+            document.getElementById("modalDesc").innerText = desc;
+            document.getElementById("modalImg").innerHTML = iconOrImg; 
+            
+            // ใส่ปุ่มลิงก์เข้าไป
+            const linkContainer = document.getElementById("modalLinks");
+            if(linksHtml) {
+                linkContainer.style.display = "block";
+                linkContainer.innerHTML = linksHtml;
+            } else {
+                linkContainer.style.display = "none";
+            }
+
+            modal.classList.add("show");
+        }
+
+        function closeModal() {
+            modal.classList.remove("show");
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
